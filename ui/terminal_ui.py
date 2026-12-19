@@ -3,9 +3,13 @@ from ui.base_ui import BaseUI
 class TerminalUI(BaseUI):
     def show_menu(self, title, options):
         print(title)
+        chislo:int=0
         for i, opt in enumerate(options, 0):
             print(i, opt)
-        return int(input(">"))
+        vvod = input(">") #Вводим число в строке
+        if vvod.isdigit(): #Проверяем что ввели число
+            chislo = int(vvod) #И если число то преобразуем его в число
+        return chislo
     
     def show_message(self, text):
         print(text)
@@ -13,8 +17,8 @@ class TerminalUI(BaseUI):
     def ask_input(self, text):
         return input(text)
 
-    def show_question(self, question):
-        print(question)
+    #def show_question(self, question):
+    #    print(question)
 
     def show_question(self, question_num, total_questions, question_id, question_text, answers):
         print(f"Вопрос {question_id}({question_num + 1}/{total_questions})")
@@ -34,5 +38,6 @@ class TerminalUI(BaseUI):
         print(text)
 
     def pause(self):
+
         input("\nНажмите Enter для продолжения...")
 
